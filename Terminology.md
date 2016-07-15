@@ -19,6 +19,18 @@ Classes are reference types, you can not hold the value of a class in a variable
 **Structural equality:**  `==`
 **Pointer Equality:** `===`
 
+### Value Semantics
+Types can be copies using deep copy. Example
 
+1. Structs array
+2. Final classes
 
+### Functions
+Functions are values held by reference, you can assign a function to a variable and call the function held in a variable. Functions that takes another functions as parameters or return function are referred to as **higher order functions**. 
+
+**Function overriding:** A function is redefined
+
+**Function overloading:** A function is redefined for specific type. Also via generics
+
+**Free function:** Functions statically dispatched. It means we know at compile time which method is gonna be executed. Function overloaded are free functions. 
 
