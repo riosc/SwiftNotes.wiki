@@ -1,9 +1,9 @@
 # Content
-1. Characteristics
-2. Sequence
-3. Array
+1. [Characteristics](#characteristics)
+2. [Sequence](#sequence)
+3. [Array](#array)
 
-# Characteristics
+# <a name="characteristics"></a>Characteristics
 
 * Swift arrays have value semantics, which means that they are never shared. When creating a new variable and assigning an existing array to it, a copy is made.
 
@@ -16,8 +16,11 @@ y.append(4)
 * All collections types in the Swift Standard Library are implemented using a technique called copy-on-write, which makes sure the data is only copied when necessary.
 
 
-# Sequence
-## FindElem(Custom)
+# <a name="sequence"></a>Sequence
+1. [FindElem(Custom)](#find_elem)
+2. [Filter](#filter)
+3. [allMatch(Custom)](#all_match)
+## <a name="find_elem"></a>FindElem(Custom)
 
 Return the first element that fits with match function.
 
@@ -35,7 +38,7 @@ print(f!)
 
 ```
 
-## Filter
+## <a name="filter"></a>Filter
 
 Returns a new set containing the elements of the set that satisfy the given predicate.
 
@@ -57,7 +60,7 @@ print(filtered)
 ```
 
 
-## allMatch(Custom)
+## <a name="all_match"></a>allMatch(Custom)
 
 Test if all elements in sequence satisfy the given predicate.
 
@@ -72,9 +75,13 @@ let matchAll = array.allMatch(predicate: { $0 > 0 })
 print(matchAll)
 ```
 
-# Array
+# <a name="array"></a>Array
+1. [Map](#map)
+2. [FlatMap](#flat_mapp)
+3. [Accumulate](#accumulate)
+4. [Reduce](#reduce)
 
-## Map
+## <a name="map"></a>Map
 Perform a transformation on every value in the array.
 
 ```swift
@@ -89,7 +96,7 @@ extension Array {
 let squares = fibs.map {fib in fib*fib}
 ```
 
-## FlatMap
+## <a name="flat_map"></a>FlatMap
 Returns an array containing the concatenated results of calling the given transformation with each element of this sequence.
 
 ```swift
@@ -116,7 +123,7 @@ print(fm3)
 //[0.5, 1.0, 1.5, 2.0, 2.5]
 ```
 
-## Accumulate(Custom)
+## <a name="accumulate"></a>Accumulate(Custom)
 
 Combine elements into an array of running values (like `reduce`, but returning an array of each interim eleme)
 
@@ -135,7 +142,7 @@ let accum = array.accumulate(initial: 0, combine: +)
 print(accum)
 //[1, 3, 6, 10, 15]
 ```
-## Reduce
+## <a name="reduce"></a>Reduce
 
 Returns the result of combining the elements of the sequence using the given closure.
 
