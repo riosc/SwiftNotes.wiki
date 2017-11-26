@@ -20,7 +20,7 @@ y.append(4)
 1. [FindElem(Custom)](#find_elem)
 2. [Filter](#filter)
 3. [allMatch(Custom)](#all_match)
-## <a name="find_elem"></a>FindElem(Custom)
+### <a name="find_elem"></a>FindElem(Custom)
 
 Return the first element that fits with match function.
 
@@ -38,7 +38,7 @@ print(f!)
 
 ```
 
-## <a name="filter"></a>Filter
+### <a name="filter"></a>Filter
 
 Returns a new set containing the elements of the set that satisfy the given predicate.
 
@@ -60,7 +60,7 @@ print(filtered)
 ```
 
 
-## <a name="all_match"></a>allMatch(Custom)
+### <a name="all_match"></a>allMatch(Custom)
 
 Test if all elements in sequence satisfy the given predicate.
 
@@ -81,7 +81,7 @@ print(matchAll)
 3. [Accumulate](#accumulate)
 4. [Reduce](#reduce)
 
-## <a name="map"></a>Map
+### <a name="map"></a>Map
 Perform a transformation on every value in the array.
 
 ```swift
@@ -96,7 +96,7 @@ extension Array {
 let squares = fibs.map {fib in fib*fib}
 ```
 
-## <a name="flat_map"></a>FlatMap
+### <a name="flat_map"></a>FlatMap
 Returns an array containing the concatenated results of calling the given transformation with each element of this sequence.
 
 ```swift
@@ -123,7 +123,7 @@ print(fm3)
 //[0.5, 1.0, 1.5, 2.0, 2.5]
 ```
 
-## <a name="accumulate"></a>Accumulate(Custom)
+### <a name="accumulate"></a>Accumulate(Custom)
 
 Combine elements into an array of running values (like `reduce`, but returning an array of each interim eleme)
 
@@ -142,7 +142,7 @@ let accum = array.accumulate(initial: 0, combine: +)
 print(accum)
 //[1, 3, 6, 10, 15]
 ```
-## <a name="reduce"></a>Reduce
+### <a name="reduce"></a>Reduce
 
 Returns the result of combining the elements of the sequence using the given closure.
 
