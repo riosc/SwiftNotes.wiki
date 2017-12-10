@@ -1,12 +1,14 @@
 # Content
 * [1. Array](#array)
-* [2. Common Functions](common_functions)
+* [2. Common Functions](#common_functions)
     * [2.1. Map](#map)
     * [2.2. FlatMap](#flat_map)
     * [2.3. Accumulate](#accumulate)
     * [2.4. Reduce](#reduce)
 
 ## <a name="array"></a>1 Array
+
+## <a name="common_functions"></a>2 Common Functions
 
 ### <a name="map"></a>2.1 Map
 Perform a transformation on every value in the array.
