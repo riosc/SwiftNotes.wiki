@@ -1,1 +1,1 @@
-[1. Terminology](./Terminology.md)
+[1. Terminology](./Terminology)
