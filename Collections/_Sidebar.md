@@ -1,1 +1,7 @@
-[1. Array](./Array)
+* [1. Collection](./2.Collections)
+* [2. Collection Types](#collection_types)
+  * [2.1 Array](./_Array)
+  * [2.1 Dictionary](./_Dictionary)
+  * [2.1 Set](./_Set)
+  * [2.1 Range](./_Range)
+  * [2.1 Repeat](./_Repeat)
