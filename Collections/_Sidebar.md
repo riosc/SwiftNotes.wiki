@@ -1,1 +1,1 @@
-[1. Terminology](./Collections)
+[1. Array](./Array)
