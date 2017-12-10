@@ -1,1 +1,1 @@
-[1. Terminology](./1_Collections)
+[1. Terminology](./Collections)
