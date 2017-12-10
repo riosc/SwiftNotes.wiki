@@ -1,6 +1,7 @@
 # Content
 * [1. Set](#set)
 * [2. Common Functions](#common_functions)
+  * [Unique](#unique)
 * [3. Set Types](#set_types)
   * [3.1 OptionSet](#optionset)
   * [3.2 IndexSet](#indexset)
@@ -13,6 +14,27 @@
 * Set conforms `SetAlgebra` that contains all common set operations of mathematical set.
 
 ## <a name="common_functions"></a>2. Common Functions
+### <a name="unique"></a>2.1 Unique
+```swift
+extension Sequence where Element: Hashable {
+    
+    func unique() -> [Element] {
+        var seenSet = Set<Element>()
+        
+        return self.filter { elem -> Bool in
+            if seenSet.contains(elem) {
+                return false
+            } else {
+                seenSet.insert(elem)
+                return true
+            }
+        }
+    }
+}
+
+print([1,2,3,4,1,4,5,6,7,5,6,7,8,9,10].unique()) // [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+```
+
 
 ## <a name="set_types"></a>3. Set Types
 
