@@ -5,3 +5,4 @@
   * [2.1 Set](./_Set)
   * [2.1 Range](./_Range)
   * [2.1 Repeat](./_Repeat)
+* [2. Collection Protocols](./_CollectionsProtocols)
