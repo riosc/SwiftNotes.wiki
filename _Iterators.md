@@ -1,8 +1,14 @@
-### 1.1 Iterators
-* ***Sequences*** create access to their elements by creating an iterator.
-* The iterator produces values of the sequence one at a time and keeps track of its iterator state as it traverses through the sequence. 
-* The only method declared in the `IteratorProtocol` is `next()`.
+# Content
+* [1. Iterators](#iterators)
+* [2. Examples](#examples)
+  * [2.1 Constant Iterator](#constant_iterator)
+  * [2.2 Fibonacci Iterator](#fibs_iterator)
+* [3. Values and Reference Iterators.](#values_reference_iterator)
 
+## <a name="iterators"></a>1 Iterators
+* [Sequence](./_Sequence) create access to their elements by creating an iterator.
+* The iterator produces values of the sequence one at a time and keeps track of its iterator state as it traverses through the sequence. 
+* The only method declared in the [IteratorProtocol](https://developer.apple.com/documentation/swift/iteratorprotocol) is [next()](https://developer.apple.com/documentation/swift/iteratorprotocol/1641682-next).
 	``` swift
 	public protocol IteratorProtocol {
 	    associatedtype Element
@@ -26,12 +32,13 @@
 	while let elem = it.next() {
 	    print(elem)
 	}
-//H
-//o
-//l
-//a
+	//H
+	//o
+	//l
+	//a
 	```
-* **Example 1:** Constant Iterator
+## <a name="examples"></a>2. Examples
+### <a name="constant_iterator"></a>2.1 Constant Iterator
 
 	```swift
 	struct ConstantIterator: IteratorProtocol {
@@ -41,7 +48,7 @@
 	    }
 	}
 	```
-* **Example 2:** FibsIterator
+### <a name="fibs_iterator"></a>2.1 Fibonacci Iterator
 
 	```swift
 	struct FibsIterator: IteratorProtocol {
@@ -58,12 +65,12 @@
 	    print(num)
 	}
 	```
+
+## <a name="values_reference_iterator"></a>3. Values and Reference Iterators
 	
-### 1.1 Values and Reference Iterators.
 Most iterators in the standard library have values semantics.
 
-* **Value: StrideToIterator**
-
+### <a name="stride_to_iterator"></a>3.1 Value: [StrideToIterator](https://developer.apple.com/documentation/swift/stridetoiterator)
 	```swift
 	var i1 = stride(from:0, to: 45, by: 2).makeIterator()
 	
@@ -78,7 +85,8 @@ Most iterators in the standard library have values semantics.
 	print(i2.next()) //Optional(4)
 	print(i2.next()) //Optional(6)
 	```
-* **Reference: AnyIterator**
+### <a name="any_iterator"></a>3.2 Reference: AnyIterator
+
 	`AnyIterator` is an iterator that wraps another iterator. It might be useful if you want to hide the concrete type of a complex iterator that would expose implementation details to a public API. 
 	
 	Iterators are usually not something you pass around in your code. You're much more likely to create one locally - sometimes explicit, but mostly implicitly through a `for` loop.
