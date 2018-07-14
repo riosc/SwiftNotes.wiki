@@ -4,7 +4,7 @@
 * The requirement for a type to conform to `Sequence` are fairly small. All it must to do is provide a `makeIterator()` method that returns an *iterator*.
 
 #### Example adding method to sequence
-```
+```swift
 extension Sequence{
     func reduce1(_ partialResult: (Element, Element) -> Element) ->Element? {
         
