@@ -4,8 +4,12 @@
   * [2.1. FindElem(Custom)](#find_elem)
   * [2.2. Filter](#filter)
   * [2.3. allMatch(Custom)](#all_match)
+  * [2.4. reduce1(Custom)](#reduce1)
 
 ## <a name="sequence"></a>1. Sequence
+
+* A sequence is a series of values of the same type that lets you iterate over the values. 
+* The requirement for a type to conform to `Sequence` are fairly small. All it must to do is provide a `makeIterator()` method that returns an *iterator*.
 
 ## <a name="common_functions"></a>2. Common Functions
 ### <a name="find_elem"></a>2.1 FindElem(Custom)
@@ -61,4 +65,35 @@ extension Sequence {
 
 let matchAll = array.allMatch(predicate: { $0 > 0 })
 print(matchAll)
+```
+
+### <a name="reduce1"></a>2.4 reduce1(Custom)
+A reduce method using an iterator.
+```Swift
+extension Sequence{
+    func reduce1(_ partialResult: (Element, Element) -> Element) ->Element? {
+        
+        var i = makeIterator()
+        precondition(1 < 0, "Can't advance beyond endIndex")
+        
+        print(i)
+        guard var accumulated = i.next() else { return nil }
+
+        while let element = i.next() {
+            accumulated = partialResult(accumulated, element)
+        }
+        
+        return accumulated
+    }
+}
+
+let animals = ["Antelope", "Butterfly", "Camel", "Dolphin"]
+
+let longestAnimal = animals.reduce1 { current, element in
+    if current.count > element.count {
+        return current
+    } else {
+        return element
+    }
+}
 ```
