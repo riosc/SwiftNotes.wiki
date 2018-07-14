@@ -37,68 +37,71 @@
 	//l
 	//a
 	```
+
 ## <a name="examples"></a>2. Examples
 ### <a name="constant_iterator"></a>2.1 Constant Iterator
 
-	```swift
-	struct ConstantIterator: IteratorProtocol {
-	    typealias Element = Int
-	    mutating func next() -> Int? {
-	        return 1
-	    }
-	}
-	```
+```swift
+struct ConstantIterator: IteratorProtocol {
+    typealias Element = Int
+    mutating func next() -> Int? {
+        return 1
+    }
+}
+```
 ### <a name="fibs_iterator"></a>2.1 Fibonacci Iterator
 
-	```swift
-	struct FibsIterator: IteratorProtocol {
-	    var state = (0, 1)
-	    mutating func next() -> Int? {
-	        var result = state.0
-	        state = (state.1, state.0 + state.1)
-	        return result
-	    }
-	}
-	
-	var iterator = FibsIterator()
-	while let num = iterator.next() {
-	    print(num)
-	}
-	```
+```swift
+struct FibsIterator: IteratorProtocol {
+    var state = (0, 1)
+    mutating func next() -> Int? {
+        var result = state.0
+        state = (state.1, state.0 + state.1)
+        return result
+    }
+}
+
+var iterator = FibsIterator()
+while let num = iterator.next() {
+    print(num)
+}
+```
 
 ## <a name="values_reference_iterator"></a>3. Values and Reference Iterators
 	
 Most iterators in the standard library have values semantics.
 
 ### <a name="stride_to_iterator"></a>3.1 Value: [StrideToIterator](https://developer.apple.com/documentation/swift/stridetoiterator)
-	```swift
-	var i1 = stride(from:0, to: 45, by: 2).makeIterator()
-	
-	print(i1.next()) //Optional(0)
-	print(i1.next()) //Optional(2)
-	
-	var i2 = i1
-	
-	print(i1.next()) //Optional(4)
-	print(i1.next()) //Optional(6)
-	
-	print(i2.next()) //Optional(4)
-	print(i2.next()) //Optional(6)
-	```
+```swift
+var i1 = stride(from:0, to: 45, by: 2).makeIterator()
+
+print(i1.next()) //Optional(0)
+print(i1.next()) //Optional(2)
+
+var i2 = i1
+
+print(i1.next()) //Optional(4)
+print(i1.next()) //Optional(6)
+
+print(i2.next()) //Optional(4)
+print(i2.next()) //Optional(6)
+```
+
 ### <a name="any_iterator"></a>3.2 Reference: AnyIterator
 
-	`AnyIterator` is an iterator that wraps another iterator. It might be useful if you want to hide the concrete type of a complex iterator that would expose implementation details to a public API. 
+* [AnyIterator](https://developer.apple.com/documentation/swift/anyiterator) is an iterator that wraps another iterator. It might be useful if you want to hide the concrete type of a complex iterator that would expose implementation details to a public API. 
 	
-	Iterators are usually not something you pass around in your code. You're much more likely to create one locally - sometimes explicit, but mostly implicitly through a `for` loop.
+* Iterators are usually not something you pass around in your code. You're much more likely to create one locally - sometimes explicit, but mostly implicitly through a `for` loop.
 	
-	```swift
-	var i3 = AnyIterator(i1)
-	var i4 = i3
-	
-	print(i3.next()) //Optional(8)
-	print(i4.next()) //Optional(10)
-	print(i3.next()) //Optional(12)
-	print(i3.next()) //Optional(14)
-	```
+```swift
+var i3 = AnyIterator(i1)
+var i4 = i3
+
+print(i3.next()) //Optional(8)
+print(i4.next()) //Optional(10)
+print(i3.next()) //Optional(12)
+print(i3.next()) //Optional(14)
+```
+
 
 ### 1.2 Function based iterators and sequences.
