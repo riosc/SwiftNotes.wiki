@@ -49,7 +49,7 @@ struct ConstantIterator: IteratorProtocol {
     }
 }
 ```
-### <a name="fibs_iterator"></a>2.1 Fibonacci Iterator
+### <a name="fibs_iterator"></a>2.2 Fibonacci Iterator
 
 ```swift
 struct FibsIterator: IteratorProtocol {
@@ -66,6 +66,9 @@ while let num = iterator.next() {
     print(num)
 }
 ```
+### <a name="spiral_iterator"></a>2.3 Spiral Iterator
+[See Example](./_SpiralIteratorExample)
+
 
 ## <a name="values_reference_iterator"></a>3. Values and Reference Iterators
 	
