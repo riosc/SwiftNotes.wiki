@@ -4,7 +4,9 @@
   * [2.1 Constant Iterator](#constant_iterator)
   * [2.2 Fibonacci Iterator](#fibs_iterator)
 * [3. Values and Reference Iterators](#values_reference_iterator)
-* [4. Function based iterators and sequences](#function_based_iterators)
+  * [3.1 Value: StrideToIterator](#stride_to_iterator)
+  * [3.2 Reference: AnyIterator](#any_iterator)
+
 
 ## <a name="iterators"></a>1 Iterators
 * [Sequence](./_Sequence) create access to their elements by creating an iterator.
