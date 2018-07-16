@@ -11,6 +11,8 @@
 
 * A sequence is a series of values of the same type that lets you iterate over the values. 
 * The requirement for a type to conform to `Sequence` are fairly small. All it must to do is provide a `makeIterator()` method that returns an *iterator*.
+* `sequence` apply their `next` closure **lazily**, i.e the next value isn't computed until it's requested by the caller.  
+* The possibility of creating infinite sequences is one thing that sets sequences apart from collections, which can't be infinite.
 
 ## <a name="function_based_iterator_sequences"></a>2. Function-Based Iterators and Sequences
 
