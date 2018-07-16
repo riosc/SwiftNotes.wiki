@@ -3,7 +3,8 @@
 * [2. Examples](#examples)
   * [2.1 Constant Iterator](#constant_iterator)
   * [2.2 Fibonacci Iterator](#fibs_iterator)
-* [3. Values and Reference Iterators.](#values_reference_iterator)
+* [3. Values and Reference Iterators](#values_reference_iterator)
+* [4. Function based iterators and sequences](#function_based_iterators)
 
 ## <a name="iterators"></a>1 Iterators
 * [Sequence](./_Sequence) create access to their elements by creating an iterator.
@@ -106,5 +107,24 @@ print(i3.next()) //Optional(12)
 print(i3.next()) //Optional(14)
 ```
 
+## <a name="function_based_iterators"></a>4. Function based iterators and sequences.
 
-### 1.2 Function based iterators and sequences.
+[AnyIterator](https://developer.apple.com/documentation/swift/anyiterator/1784409-init) has a second initializer that takes the `next` function directly as its argument. Together with corresponding [AnySequence](https://developer.apple.com/documentation/swift/anysequence/2854368-init) type, this allows us to create iterators an sequences without defining any new types.
+
+```swift
+func FibSequence() -> AnySequence<Int> {
+    var state = (0, 1)
+    return AnySequence<Int> {
+        AnyIterator<Int> {
+            
+            let upCommingNumber = state.0
+            state = (state.1, state.0 + state.1)
+            return upCommingNumber
+        }
+    }
+}
+
+
+let seq = FibSequence()
+Array(seq.prefix(10)) //[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+```
