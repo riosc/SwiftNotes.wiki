@@ -1,4 +1,5 @@
-
+## Example
+![Example](./_SpiralIteratorExampleIMAGE.png)
 
 ```swift
 struct SpiralIterator: IteratorProtocol {
