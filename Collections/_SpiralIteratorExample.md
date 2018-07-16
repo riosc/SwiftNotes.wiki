@@ -1,5 +1,4 @@
-## Example
-![Example](./_SpiralIteratorExampleIMAGE.png)
+## Example Spiral Iterator 
 
 ```swift
 struct SpiralIterator: IteratorProtocol {
@@ -72,10 +71,16 @@ struct SpiralSequence: Sequence {
         return SpiralIterator(matrix: self.matrix)
     }
 }
+//let ma: [[Int]] = [[21, 22, 23, 24, 25], [20, 7 ,8 ,9 ,10], [19, 6, 1, 2, 11], [18, 5, 4, 3, 2, 12], [17, 16, 15, 14, 13]]
+//[25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 
+//let ma: [[Int]] = [[13, 14, 15, 16], [12, 3, 4, 5], [11, 2, 1, 6], [10, 9, 8, 7]]
+//[16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+
+//let ma: [[Int]] = [[7, 8, 9], [6, 1, 2], [5, 4, 3]]
+//[9, 8, 7, 6, 5, 4, 3, 2, 1]
 
 let ma: [[Int]] = [[7, 8, 9], [6, 1, 2], [5, 4, 3]]
-
 let sq = SpiralSequence(matrix: ma) // [5, 6, 7, 8, 9, 2, 3, 4, 6]
 
 Array(sq)
