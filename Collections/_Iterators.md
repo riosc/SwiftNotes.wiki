@@ -3,10 +3,11 @@
 * [2. Examples](#examples)
   * [2.1 Constant Iterator](#constant_iterator)
   * [2.2 Fibonacci Iterator](#fibs_iterator)
+  * [2.3 Spiral Iterator](#spiral_iterator)
+
 * [3. Values and Reference Iterators](#values_reference_iterator)
   * [3.1 Value: StrideToIterator](#stride_to_iterator)
   * [3.2 Reference: AnyIterator](#any_iterator)
-
 
 ## <a name="iterators"></a>1 Iterators
 * [Sequence](./_Sequence) create access to their elements by creating an iterator.
