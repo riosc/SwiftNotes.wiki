@@ -29,7 +29,7 @@ struct SpiralIterator: IteratorProtocol {
         
         if side.top && side.left && side.right && side.left {
             side = (false, false, false, false)
-            pos = (n - it - 1, it)
+            pos = (n - it - 1, it + 1)
             it = it + 1
         }
         
@@ -54,7 +54,7 @@ struct SpiralIterator: IteratorProtocol {
     
     func getElem(at: ElementType) -> Int? {
         let x = Int(bitPattern: at.x), y = Int(bitPattern: at.y)
-        return self.matrix[x][y]
+        return self.matrix[y][x]
     }
     
 }
